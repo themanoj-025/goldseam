@@ -41,7 +41,7 @@ jobs:
           uv run goldseam build --need "Synthesize skill for failed CI step in run ${{ github.event.workflow_run.id }}" --dry-run --json > proposal.json
 
       - name: Create Pull Request with Proposed Skill
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
           add-paths: proposal.json
           title: "fix(skill): propose automated skill from failed CI run ${{ github.event.workflow_run.id }}"
