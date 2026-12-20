@@ -196,3 +196,6 @@ coverage.xml
 
 # Local tool caches
 .pyre/
+
+# Security: additional credential, key & token exclusions
+token.json
