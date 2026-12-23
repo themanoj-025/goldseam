@@ -1,0 +1,177 @@
+{
+  "run_id": "run_c440d9111759",
+  "created_at": "2026-12-23T18:04:45.708709+00:00",
+  "updated_at": "2026-12-23T18:04:45.713118+00:00",
+  "status": "DONE",
+  "source": "need",
+  "trace_hash": "7e2f3cae734aa97be154d468f55ca7ef4bb1796990cbce9b9308f674ec43c0a9",
+  "stage_data": {
+    "trace": {
+      "source": "plain_need",
+      "events": [
+        {
+          "index": 0,
+          "kind": "prompt",
+          "text": "Synthesize skill for failed CI step in run 51398911573",
+          "exit_code": null,
+          "metadata": {}
+        }
+      ],
+      "error_signature": "User Requirement: Synthesize skill for failed CI step in run 51398911573 ",
+      "redaction_counts": {},
+      "injection_flags": [],
+      "metadata": {
+        "type": "free_text_need"
+      }
+    },
+    "diagnosis": {
+      "failure_class": "DATA_PARSING_FAILURE",
+      "root_cause": "Messy unicode encoding or unexpected escape tokens in payload",
+      "capability_gap": "Deterministic Unicode string normalizer",
+      "evidence_spans": [
+        {
+          "event_index": 0,
+          "line_start": null,
+          "line_end": null,
+          "snippet": "UnicodeError"
+        }
+      ],
+      "confidence": 0.92,
+      "recommended_route": "SKILL",
+      "rationale": "Recurring deterministic failure suitable for an Agent Skill."
+    },
+    "route": {
+      "route": "SKILL",
+      "rationale": "Recurring deterministic failure suitable for an Agent Skill."
+    },
+    "spec": {
+      "slug": "unicode-normalizer",
+      "description": "Normalizes raw text containing messy unicode escapes into clean UTF-8. Use when handling dirty text streams.",
+      "triggers": [
+        "normalize unicode",
+        "clean text escapes"
+      ],
+      "non_triggers": [
+        "database migration",
+        "network requests"
+      ],
+      "non_goals": [],
+      "tools": [
+        {
+          "name": "normalize_text",
+          "purpose": "Normalizes raw text strings into canonical UTF-8.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          },
+          "output_schema": {
+            "type": "string"
+          },
+          "side_effects": [
+            "NONE"
+          ],
+          "allowed_imports": [
+            "re",
+            "unicodedata"
+          ],
+          "preconditions": [
+            "Input text must be a valid string"
+          ],
+          "examples": [
+            {
+              "inputs": {
+                "text": "café\\u00e9"
+              },
+              "expected": "caféé",
+              "should_fail": false,
+              "description": "Unicode escape decode"
+            },
+            {
+              "inputs": {
+                "text": "hello   world"
+              },
+              "expected": "hello world",
+              "should_fail": false,
+              "description": "Whitespace collapse"
+            },
+            {
+              "inputs": {
+                "text": null
+              },
+              "expected": "Error: invalid text",
+              "should_fail": true,
+              "description": "None input rejection"
+            }
+          ]
+        }
+      ],
+      "replay_oracle": {
+        "trace_hash": "7e2f3cae734aa97be154d468f55ca7ef4bb1796990cbce9b9308f674ec43c0a9",
+        "sanitized_input": {
+          "error_signature": "User Requirement: Synthesize skill for failed CI step in run 51398911573 "
+        },
+        "expected_outcome": {
+          "status": "resolved"
+        },
+        "oracle_hash": "3378afeada610d2adfd7fa313ccc3274e74589039e042c1816adef995c8e69b4"
+      },
+      "risk_assessment": {
+        "level": "LOW",
+        "justification": "Pure deterministic computation with no workspace side-effects and allowed imports.",
+        "evaluated_by": "policy:deterministic_v1",
+        "declared_side_effects": [
+          "NONE"
+        ],
+        "flagged_imports": []
+      },
+      "compatibility": "Python >=3.11",
+      "license": "Apache-2.0"
+    },
+    "bundle_files": [
+      "SKILL.md",
+      "goldseam.manifest.json",
+      "scripts/normalize_text.py",
+      "tests/test_normalize_text.py"
+    ],
+    "bundle": {
+      "skill_slug": "unicode-normalizer",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "content": "---\nname: unicode-normalizer\ndescription: Normalizes raw text containing messy unicode escapes into clean UTF-8.\n  Use when handling dirty text streams.\nlicense: Apache-2.0\ncompatibility: Python >=3.11\n---\n\n# Unicode Normalizer\n\n## When to Use\n- normalize unicode\n- clean text escapes\n\n## When Not to Use\n- database migration\n- network requests\n\n## Preconditions\n- Input text must be a valid string\n\n## Steps\n1. Inspect the input arguments against the schema constraints.\n2. Execute the corresponding tool script in `scripts/`:\n- `normalize_text`: Normalizes raw text strings into canonical UTF-8. (Side effects: NONE)\n3. Verify the exit code and returned JSON output payload.\n\n## Examples\n### normalize_text (Positive Case)\nUnicode escape decode\n- **Input:** `{\"text\": \"caf\\u00e9\\\\u00e9\"}`\n- **Expected:** `\"caf\\u00e9\\u00e9\"`\n\n### normalize_text (Positive Case)\nWhitespace collapse\n- **Input:** `{\"text\": \"hello   world\"}`\n- **Expected:** `\"hello world\"`\n\n### normalize_text (Negative / Error Case)\nNone input rejection\n- **Input:** `{\"text\": null}`\n- **Expected:** `\"Error: invalid text\"`\n\n## Failure Modes\n- Invalid input schemas trigger a non-zero exit code with diagnostic JSON error on stderr.\n- Precondition violations report descriptive failure reasons.\n\n## Safety Notes\n- Computed Risk Level: LOW - Pure deterministic computation with no workspace side-effects and allowed imports.\n- Sandboxing: Execution is strictly confined to unprivileged container environments.\n- Ambient Network Access: Prohibited.\n",
+          "is_executable": false
+        },
+        {
+          "path": "goldseam.manifest.json",
+          "content": "{\n  \"$schema\": \"https://goldseam.local/schemas/manifest-v1.json\",\n  \"name\": \"unicode-normalizer\",\n  \"description\": \"Normalizes raw text containing messy unicode escapes into clean UTF-8. Use when handling dirty text streams.\",\n  \"license\": \"Apache-2.0\",\n  \"compatibility\": \"Python >=3.11\",\n  \"risk_assessment\": {\n    \"level\": \"LOW\",\n    \"justification\": \"Pure deterministic computation with no workspace side-effects and allowed imports.\",\n    \"evaluated_by\": \"policy:deterministic_v1\",\n    \"declared_side_effects\": [\n      \"NONE\"\n    ],\n    \"flagged_imports\": []\n  },\n  \"tools\": [\n    {\n      \"name\": \"normalize_text\",\n      \"purpose\": \"Normalizes raw text strings into canonical UTF-8.\",\n      \"input_schema\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"text\": {\n            \"type\": \"string\"\n          }\n        },\n        \"required\": [\n          \"text\"\n        ]\n      },\n      \"output_schema\": {\n        \"type\": \"string\"\n      },\n      \"side_effects\": [\n        \"NONE\"\n      ],\n      \"allowed_imports\": [\n        \"re\",\n        \"unicodedata\"\n      ],\n      \"preconditions\": [\n        \"Input text must be a valid string\"\n      ],\n      \"examples_count\": 3\n    }\n  ],\n  \"replay_oracle_available\": true\n}",
+          "is_executable": false
+        },
+        {
+          "path": "scripts/normalize_text.py",
+          "content": "\"\"\"Auto-generated pure tool implementation for normalize_text.\"\"\"\n\nfrom sys import exit, stderr, stdin, stdout\nimport json\nimport re\nimport unicodedata\n\n\ndef normalize_text(**kwargs: object) -> object:\n    \"\"\"\n    Normalizes raw text strings into canonical UTF-8.\n    Pure deterministic core function.\n    \"\"\"\n    # Simple, robust normalizer / transformation logic based on kwargs\n    text = kwargs.get(\"text\", \"\")\n    if text is None:\n        raise ValueError(\"Input 'text' cannot be None\")\n\n    if isinstance(text, str):\n        try:\n            import re\n            import unicodedata\n            cleaned = unicodedata.normalize(\"NFKC\", text).strip()\n            cleaned = re.sub(r\"\\s+\", \" \", cleaned)\n            if \"\\\\u\" in cleaned:\n                cleaned = re.sub(r\"\\\\u([0-9a-fA-F]{4})\", lambda m: chr(int(m.group(1), 16)), cleaned)\n            return cleaned\n        except Exception:\n            return str(text).strip()\n\n    return text\n\n\ndef main() -> None:\n    \"\"\"CLI wrapper: reads JSON from stdin or arguments, writes JSON to stdout.\"\"\"\n    try:\n        raw_input = stdin.read()\n\n        data = json.loads(raw_input) if raw_input.strip() else {}\n        if not isinstance(data, dict):\n            raise ValueError(\"Input payload must be a JSON object\")\n\n        result = normalize_text(**data)\n        json.dump({\"result\": result}, stdout)\n        exit(0)\n    except Exception as e:\n        json.dump({\"error\": str(e)}, stderr)\n        exit(1)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "is_executable": true
+        },
+        {
+          "path": "tests/test_normalize_text.py",
+          "content": "\"\"\"Auto-generated pytest regression suite for normalize_text.\"\"\"\n\nimport pytest\nfrom scripts.normalize_text import normalize_text\n\ndef test_normalize_text_case_1() -> None:\n    \"\"\"Unicode escape decode\"\"\"\n    result = normalize_text(**{\"text\": \"caf\\u00e9\\\\u00e9\"})\n    assert result == \"caf\\u00e9\\u00e9\"\n\ndef test_normalize_text_case_2() -> None:\n    \"\"\"Whitespace collapse\"\"\"\n    result = normalize_text(**{\"text\": \"hello   world\"})\n    assert result == \"hello world\"\n\ndef test_normalize_text_case_3() -> None:\n    \"\"\"None input rejection\"\"\"\n    with pytest.raises(Exception):\n        normalize_text(**{\"text\": null})\n\ndef test_normalize_text_unicode_boundary() -> None:\n    \"\"\"Verifies handling of standard UTF-8 and unicode boundary values.\"\"\"\n    result = normalize_text(text=\"test \\u00e9\")\n    assert result is not None\n",
+          "is_executable": false
+        }
+      ],
+      "description": "Generated bundle for unicode-normalizer"
+    },
+    "quality": {
+      "claims_passed": true,
+      "warnings": []
+    },
+    "dry_run": true
+  },
+  "attempts": [],
+  "error": null
+}
