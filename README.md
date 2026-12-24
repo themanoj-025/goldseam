@@ -1,5 +1,12 @@
 # Goldseam
 
+<p align="center">
+  <a href="./brag-output/brag-readme.mp4">
+    <img src="./brag-output/teaser.gif" alt="Goldseam launch video preview" width="100%" />
+  </a>
+</p>
+
+
 > A Failure-to-Skill Compiler for Agentic AI Systems.
 > Synthesizes verifiable, sandboxed Agent Skills and deterministic tools from untrusted agent failure traces.
 
