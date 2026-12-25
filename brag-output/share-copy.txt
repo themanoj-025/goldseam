@@ -1,3 +1,0 @@
-Goldseam: A Failure-to-Skill Compiler for Agentic AI Systems.
-
-https://github.com/themanoj-025/goldseam
