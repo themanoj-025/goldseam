@@ -260,9 +260,6 @@ uv run mypy src tests
 # Run linter
 uv run ruff check .
 ```
-
-<!-- TODO[L2-02]: confirm whether goldseam 0.1.0 is published to PyPI before adding PyPI installation badge and pip install instructions (owner: Maintainer) -->
-
 ---
 
 ## Documentation Index
@@ -283,3 +280,5 @@ uv run ruff check .
 - **Security Policy:** To report vulnerabilities, refer to [SECURITY.md](SECURITY.md).
 - **Contributing:** Guidelines are documented in [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Code of Conduct:** Community standards are detailed in [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+> **Distribution note:** Not yet published to PyPI; install from source in this repository.
