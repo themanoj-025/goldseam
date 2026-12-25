@@ -16,9 +16,6 @@
 [![Type Checked: mypy](https://img.shields.io/badge/types-mypy%20strict-blue)](https://mypy-lang.org/)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![Status: Beta](https://img.shields.io/badge/status-beta-orange)](#project-status)
-
-<!-- TODO[L2-01]: add terminal demo recording (vhs or asciinema) showing 'goldseam build' and 'goldseam review --dashboard'; width ~1200px; alt text: Terminal recording of Goldseam compiling an agent failure trace into a verified skill package (owner: Maintainer) -->
-
 ---
 
 ## Project Status
@@ -134,7 +131,7 @@ uv run goldseam build --need "Validate international phone numbers in E.164 form
 4. **Mandatory Human Approval:** Executable capabilities require explicit human review and approval prior to installation into live agent skill repositories.
 5. **Trusted Deterministic Risk Assessment:** Risk levels are calculated by deterministic policy evaluation, not by generative model self-reports.
 
-For the full security architecture, see [Security Policy & Threat Model](docs/threat-model.md).
+For the full security architecture, see Security Policy & Threat Model *(planned; not yet present in `docs/`)*.
 
 ---
 
@@ -195,7 +192,7 @@ All commands are accessible via the `goldseam` binary or `uv run goldseam`:
 | `goldseam watch` | Monitors failure logs and clusters recurring patterns | Verified (E1) |
 | `goldseam improve` | Analyzes regression traces to evolve an existing skill | Verified (E1) |
 
-For complete command flags and options, see the [CLI Reference Guide](docs/cli.md).
+For complete command flags and options, see the CLI Reference Guide *(planned; not yet present in `docs/`)*.
 
 ---
 
@@ -234,7 +231,7 @@ To run the full evaluation suite locally:
 uv run python benchmarks/run_bench.py
 ```
 
-For methodology and ablation analysis, see the [Benchmark Documentation](docs/benchmark_methods.md).
+For methodology and ablation analysis, see the Benchmark Documentation *(planned; not yet present in `docs/`)*.
 
 ---
 
